@@ -1,0 +1,80 @@
+{% extends "bookings/base.html" %}
+{% load static %}
+{% block title %}{{ tractor.name }} - Book Now{% endblock %}
+{% block content %}
+  <a href="{% url 'home' %}" style="font-size:0.85rem;">&larr; Back to all tractors</a>
+
+  <div class="card">
+    {% if tractor.photo %}
+      <img class="tractor-photo" src="{{ tractor.photo.url }}" alt="{{ tractor.name }}">
+    {% else %}
+      <div class="tractor-photo-placeholder">🚜</div>
+    {% endif %}
+    <h2>{{ tractor.name }}</h2>
+    <div class="rate-row">
+      {% if tractor.rate_per_hour %}<span><strong>₹{{ tractor.rate_per_hour }}</strong>/hour</span>{% endif %}
+      {% if tractor.rate_per_acre %}<span><strong>₹{{ tractor.rate_per_acre }}</strong>/acre</span>{% endif %}
+    </div>
+    <div style="font-size:0.9rem;color:var(--text-muted);">📍 {{ tractor.village }} &nbsp;|&nbsp; 📞 {{ tractor.contact_number }}</div>
+  </div>
+
+  <div class="card">
+    <h3>📅 Booking Requests (next 30 days)</h3>
+    {% if upcoming_bookings %}
+      <div class="slot-list">
+        {% for b in upcoming_bookings %}
+          <div class="slot-item">
+            <span>{{ b.date|date:"d M Y" }} &middot; {{ b.get_slot_display }}</span>
+            <span class="badge badge-{{ b.status }}">{{ b.get_status_display }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color:var(--text-muted);">இப்போ எந்த date-லயும் free ah இருக்கு 🎉</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Book This Tractor</h3>
+    <form method="post" id="booking-form">
+      {% csrf_token %}
+      <label for="id_customer_name">Your Name</label>
+      {{ form.customer_name }}
+
+      <label for="id_phone_number">Phone Number</label>
+      {{ form.phone_number }}
+
+      <label for="id_village">Village / Location</label>
+      {{ form.village }}
+
+      <label for="id_work_type">Work Type</label>
+      {{ form.work_type }}
+
+      <label for="id_field_type">Field Type</label>
+      {{ form.field_type }}
+
+      <label for="id_acres">Acres</label>
+      {{ form.acres }}
+
+      <label for="id_date">Date Needed</label>
+      {{ form.date }}
+
+      <label for="id_slot">Time Slot</label>
+      {{ form.slot }}
+
+      <label for="id_notes">Notes (optional)</label>
+      {{ form.notes }}
+
+      <div id="availability-msg" style="margin-top:10px;"></div>
+
+      <button type="submit" class="btn btn-primary" style="margin-top:16px;">Book Now</button>
+    </form>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const TRACTOR_ID = {{ tractor.id }};
+  const CHECK_URL = "{% url 'check_availability' tractor.id %}";
+</script>
+{% endblock %}

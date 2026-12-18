@@ -1,0 +1,53 @@
+{% extends "bookings/base.html" %}
+{% block title %}Owner Dashboard{% endblock %}
+{% block content %}
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h2 style="margin-bottom:0;">Bookings</h2>
+    <a href="{% url 'owner_tractor_list' %}" class="btn btn-outline btn-small">🚜 My Tractors</a>
+  </div>
+
+  <div class="filter-row">
+    <a class="filter-pill {% if status_filter == 'pending' %}active{% endif %}" href="?status=pending">Pending ({{ counts.pending }})</a>
+    <a class="filter-pill {% if status_filter == 'confirmed' %}active{% endif %}" href="?status=confirmed">Confirmed ({{ counts.confirmed }})</a>
+    <a class="filter-pill {% if status_filter == 'cancelled' %}active{% endif %}" href="?status=cancelled">Cancelled ({{ counts.cancelled }})</a>
+    <a class="filter-pill {% if status_filter == 'all' %}active{% endif %}" href="?status=all">All</a>
+  </div>
+
+  {% for b in bookings %}
+    <div class="booking-row {{ b.status }}">
+      <div class="row-top">
+        <strong>{{ b.customer_name }}</strong>
+        <span class="badge badge-{{ b.status }}">{{ b.get_status_display }}</span>
+      </div>
+      <div class="details">
+        🚜 {{ b.tractor.name }}<br>
+        📅 {{ b.date|date:"d M Y" }} &middot; {{ b.get_slot_display }}<br>
+        🌾 {{ b.get_work_type_display }} &middot; {{ b.get_field_type_display }}{% if b.acres %} &middot; {{ b.acres }} acres{% endif %}<br>
+        📍 {{ b.village }} &nbsp; 📞 <a href="tel:{{ b.phone_number }}">{{ b.phone_number }}</a>
+        {% if b.notes %}<br>📝 {{ b.notes }}{% endif %}
+      </div>
+
+      {% if b.status == "pending" %}
+        <div class="actions">
+          <form method="post" action="{% url 'owner_confirm_booking' b.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-confirm">✔ Confirm</button>
+          </form>
+          <form method="post" action="{% url 'owner_cancel_booking' b.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-cancel">✖ Cancel</button>
+          </form>
+        </div>
+      {% elif b.status == "confirmed" %}
+        <div class="actions">
+          <form method="post" action="{% url 'owner_cancel_booking' b.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-cancel">✖ Cancel</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  {% empty %}
+    <div class="card">இந்த filter-ல bookings எதுவும் இல்ல.</div>
+  {% endfor %}
+{% endblock %}

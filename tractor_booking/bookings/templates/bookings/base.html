@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SK TRACTORS BOOKING {% endblock %}</title>
+  <link rel="icon" type="image/jpeg" href="{% static 'bookings/images/title-icon.jpeg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'bookings/css/style.css' %}">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <div class="topbar">
+    <a href="{% url 'home' %}" class="brand">🚜SK TRACTORS</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'owner_dashboard' %}" class="btn btn-small btn-outline" style="color:#fff;border-color:#fff;">Dashboard</a>
+    {% else %}
+      <a href="{% url 'owner_login' %}" style="font-size:0.85rem;">Owner Login</a>
+    {% endif %}
+  </div>
+  <div class="furrow-divider"></div>
+
+  <div class="container">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer>Made with ❤️ for our village farmers</footer>
+  <script src="{% static 'bookings/js/script.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

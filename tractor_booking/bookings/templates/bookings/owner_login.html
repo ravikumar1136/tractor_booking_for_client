@@ -1,0 +1,15 @@
+{% extends "bookings/base.html" %}
+{% block title %}Owner Login{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Owner Login</h2>
+    <form method="post">
+      {% csrf_token %}
+      <label for="id_username">Username</label>
+      <input type="text" name="username" id="id_username" required>
+      <label for="id_password">Password</label>
+      <input type="password" name="password" id="id_password" required>
+      <button type="submit" class="btn btn-primary" style="margin-top:16px;">Login</button>
+    </form>
+  </div>
+{% endblock %}

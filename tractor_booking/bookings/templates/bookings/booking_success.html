@@ -1,0 +1,23 @@
+{% extends "bookings/base.html" %}
+{% block title %}Booking Received{% endblock %}
+{% block content %}
+  <div class="card" style="text-align:center;">
+    <div style="font-size:3rem;">✅</div>
+    <h2>Booking Request Sent!</h2>
+    <p style="color:var(--text-muted);">
+      {{ booking.customer_name }} அவங்களே, உங்க booking request owner கிட்ட போச்சு.
+      Owner confirm பண்ணதும் உங்க phone-க்கு SMS வரும்.
+    </p>
+
+    <div class="slot-list" style="text-align:left;margin-top:16px;">
+      <div class="slot-item"><span>Tractor</span><strong>{{ booking.tractor.name }}</strong></div>
+      <div class="slot-item"><span>Date</span><strong>{{ booking.date|date:"d M Y" }}</strong></div>
+      <div class="slot-item"><span>Slot</span><strong>{{ booking.get_slot_display }}</strong></div>
+      <div class="slot-item"><span>Work Type</span><strong>{{ booking.get_work_type_display }}</strong></div>
+      <div class="slot-item"><span>Field Type</span><strong>{{ booking.get_field_type_display }}</strong></div>
+      <div class="slot-item"><span>Status</span><span class="badge badge-{{ booking.status }}">{{ booking.get_status_display }}</span></div>
+    </div>
+
+    <a class="btn btn-outline" style="margin-top:16px;" href="{% url 'home' %}">Back to Home</a>
+  </div>
+{% endblock %}

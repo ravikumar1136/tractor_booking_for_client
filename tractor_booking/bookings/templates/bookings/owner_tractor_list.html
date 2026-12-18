@@ -1,0 +1,48 @@
+{% extends "bookings/base.html" %}
+{% block title %}My Tractors{% endblock %}
+{% block content %}
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h2 style="margin-bottom:0;">My Tractors</h2>
+    <a href="{% url 'owner_tractor_add' %}" class="btn btn-primary btn-small">+ Add Tractor</a>
+  </div>
+
+  {% for t in tractors %}
+    <div class="card tractor-card">
+      {% if t.photo %}
+        <img class="tractor-photo" src="{{ t.photo.url }}" alt="{{ t.name }}">
+      {% else %}
+        <div class="tractor-photo-placeholder">🚜</div>
+      {% endif %}
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin-bottom:0;">{{ t.name }}</h3>
+        {% if t.is_active %}
+          <span class="badge badge-confirmed">Live on site</span>
+        {% else %}
+          <span class="badge badge-cancelled">Hidden</span>
+        {% endif %}
+      </div>
+      <div class="chip-row">
+        {% for w in t.work_type_list %}<span class="chip">{{ w }}</span>{% endfor %}
+      </div>
+      <div class="rate-row">
+        {% if t.rate_per_hour %}<span><strong>₹{{ t.rate_per_hour }}</strong>/hour</span>{% endif %}
+        {% if t.rate_per_acre %}<span><strong>₹{{ t.rate_per_acre }}</strong>/acre</span>{% endif %}
+      </div>
+      <div style="font-size:0.9rem;color:var(--text-muted);">📍 {{ t.village }} &nbsp; 📞 {{ t.contact_number }}</div>
+
+      <div class="actions" style="margin-top:6px;">
+        <a href="{% url 'owner_tractor_edit' t.id %}" class="btn btn-outline">✏️ Edit</a>
+        <form method="post" action="{% url 'owner_tractor_toggle' t.id %}">
+          {% csrf_token %}
+          {% if t.is_active %}
+            <button type="submit" class="btn btn-cancel">Hide from site</button>
+          {% else %}
+            <button type="submit" class="btn btn-confirm">Show on site</button>
+          {% endif %}
+        </form>
+      </div>
+    </div>
+  {% empty %}
+    <div class="card">இன்னும் tractor add பண்ணலை. மேலே "+ Add Tractor" click பண்ணுங்க.</div>
+  {% endfor %}
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "bookings/base.html" %}
+{% block title %}{% if is_new %}Add Tractor{% else %}Edit Tractor{% endif %}{% endblock %}
+{% block content %}
+  <a href="{% url 'owner_tractor_list' %}" style="font-size:0.85rem;">&larr; Back to My Tractors</a>
+
+  <div class="card">
+    <h2>{% if is_new %}Add New Tractor{% else %}Edit {{ tractor.name }}{% endif %}</h2>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <label for="id_name">Tractor Name</label>
+      {{ form.name }}
+
+      <label for="id_model_number">Model Number</label>
+      {{ form.model_number }}
+
+      <label for="id_photo">Photo</label>
+      {{ form.photo }}
+      {% if tractor and tractor.photo %}
+        <img src="{{ tractor.photo.url }}" style="width:120px;border-radius:8px;margin-top:8px;">
+      {% endif %}
+
+      <label for="id_work_types">Work Types</label>
+      {{ form.work_types }}
+      <small style="color:var(--text-muted);">Comma separated: ploughing, leveling, harvesting, rotavator, transport, other</small>
+
+      <label for="id_rate_per_hour">Rate per Hour (₹)</label>
+      {{ form.rate_per_hour }}
+
+      <label for="id_rate_per_acre">Rate per Acre (₹)</label>
+      {{ form.rate_per_acre }}
+
+      <label for="id_owner_name">Owner Name</label>
+      {{ form.owner_name }}
+
+      <label for="id_contact_number">Contact Number</label>
+      {{ form.contact_number }}
+
+      <label for="id_village">Village / Location</label>
+      {{ form.village }}
+
+      <div style="display:flex;align-items:center;gap:8px;margin-top:14px;">
+        {{ form.is_active }}
+        <label for="id_is_active" style="margin:0;">Show this tractor on the website</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="margin-top:16px;">
+        {% if is_new %}Add Tractor{% else %}Save Changes{% endif %}
+      </button>
+    </form>
+  </div>
+{% endblock %}

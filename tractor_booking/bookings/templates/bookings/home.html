@@ -1,0 +1,37 @@
+{% extends "bookings/base.html" %}
+{% block title %}Tractor Booking - Home{% endblock %}
+{% block content %}
+  <h1>எங்க Tractor ah Book பண்ணுங்க</h1>
+  <p style="color:var(--text-muted);margin-top:-8px;">Ploughing, Land Leveling, Harvesting Support &amp; more</p>
+
+  {% for tractor in tractors %}
+    <div class="card tractor-card">
+      {% if tractor.photo %}
+        <img class="tractor-photo" src="{{ tractor.photo.url }}" alt="{{ tractor.name }}">
+      {% else %}
+        <div class="tractor-photo-placeholder">🚜</div>
+      {% endif %}
+      <h2 style="margin-bottom:0;">{{ tractor.name }}</h2>
+      <div style="color:var(--text-muted);font-size:0.9rem;">{{ tractor.model_number }}</div>
+
+      <div class="chip-row">
+        {% for w in tractor.work_type_list %}
+          <span class="chip">{{ w }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="rate-row">
+        {% if tractor.rate_per_hour %}<span><strong>₹{{ tractor.rate_per_hour }}</strong>/hour</span>{% endif %}
+        {% if tractor.rate_per_acre %}<span><strong>₹{{ tractor.rate_per_acre }}</strong>/acre</span>{% endif %}
+      </div>
+
+      <div style="font-size:0.9rem;color:var(--text-muted);">
+        📍 {{ tractor.village }} &nbsp;|&nbsp; 📞 {{ tractor.contact_number }}
+      </div>
+
+      <a class="btn btn-primary" href="{% url 'tractor_detail' tractor.id %}">Check Availability &amp; Book</a>
+    </div>
+  {% empty %}
+    <div class="card">No tractors added yet. Owner should add one from the Admin page.</div>
+  {% endfor %}
+{% endblock %}
